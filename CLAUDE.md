@@ -40,7 +40,7 @@ Deployment is automatic: push to `main` triggers the GitHub Actions workflow (`.
 - **Photos:** strip metadata before committing (`exiftool -all= -tagsfromfile @ -icc_profile foto.jpg` or export without location): the repo is public and git history keeps every version. An early `perfil.jpg` shipped with GPS EXIF.
 - The site is built by the Actions workflow with Jekyll 4 from `Gemfile.lock` (not the `github-pages` gem), so the github-pages plugin whitelist doesn't apply; still, keep plugins to a minimum.
 - `.well-known/security.txt` is published through `include: [.well-known]` in `_config.yml` (Jekyll skips dot-folders). Renew its `Expires` before it lapses (at most a year ahead).
-- DNS: CAA records limit certificate issuance to Cloudflare's CAs (Google Trust Services, Let's Encrypt, SSL.com, DigiCert). If you move off Cloudflare or add a CA, update them.
+- DNS: CAA records limit certificate issuance. `letsencrypt.org` (issue + issuewild) and an `iodef` are set by hand — Let's Encrypt also signs GitHub Pages' origin certificate, which SSL "Full (strict)" validates; Cloudflare adds its own Universal SSL CAs automatically (they don't show in the dashboard). If you move off Cloudflare or GitHub Pages, review them.
 - No SCSS pipeline — use plain CSS in `style.css`.
 - No JS dependencies; `main.js` is plain browser JS.
 - Cache-busting is manual: `?v=` query params on CSS/JS references in `_layouts/default.html`. Bump these when changing assets.
