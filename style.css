@@ -965,6 +965,19 @@ a.index-name:hover {
   margin-top: 14px;
 }
 
+/* Stack: a todo el ancho, bajo trabajo y formación, en columnas */
+.exp-stack {
+  grid-column: 1 / -1;
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--surface);
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr));
+  gap: 24px clamp(24px, 3vw, 48px);
+}
+
 /* ---------- Contacto ---------- */
 
 .sd-note {
