@@ -3,7 +3,10 @@ window.__mainOk = true;
 
 const root = document.documentElement;
 const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const CORREO = 'seba@sebadinator.com';
+// El correo sale del enlace de contacto (Cloudflare lo ofusca en el HTML y su script lo decodifica antes de que
+// corra este archivo, que es defer): así no queda en texto plano en el JS para los bots que recolectan correos.
+const CORREO =
+  document.querySelector('.contact-rows a[href^="mailto:"]')?.getAttribute('href').slice(7) || ['seba', 'sebadinator.com'].join('@');
 
 const TEXTOS = {
   es: {
