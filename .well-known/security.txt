@@ -1,0 +1,6 @@
+# Si encuentras una vulnerabilidad en este sitio, escríbeme desde la página de contacto. / If you find a vulnerability on this site, reach me through the contact page.
+# (El correo no va aquí en texto plano por los bots; en la página lo protege Cloudflare.)
+Contact: https://sebadinator.com/#contacto
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://sebadinator.com/.well-known/security.txt

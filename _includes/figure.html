@@ -1,20 +1,21 @@
 {%- comment -%}
   Foto con su barra de pie, desde _data/fotos.yml. Se usa en el escenario fijo (escritorio) y dentro de
   cada sección (teléfono). Parámetros: id (clave en fotos.yml), stage (true en el escenario), class, eager.
+  Sin atributos style (la CSP no los permite): el encuadre va en style.css con `img[data-foto="<id>"]`.
 {%- endcomment -%}
 {%- assign f = site.data.fotos[include.id] -%}
-<figure class="pic{% if f.ui %} pic-ui{% endif %}{% if include.class %} {{ include.class }}{% endif %}"{% if include.stage %} data-stage="{{ include.id }}"{% endif %}>
+<figure class="pic{% if f.ui %} pic-ui{% endif %}{% if include.class %} {{ include.class | escape }}{% endif %}"{% if include.stage %} data-stage="{{ include.id | escape }}"{% endif %}>
   <div class="pic-frame">
   <img
     src="{{ f.src | relative_url }}"
-    width="{{ f.w }}" height="{{ f.h }}"
-    alt="{{ f.alt_es }}" data-alt-es="{{ f.alt_es }}" data-alt-en="{{ f.alt_en }}"
+    width="{{ f.w | escape }}" height="{{ f.h | escape }}"
+    alt="{{ f.alt_es | escape }}" data-alt-es="{{ f.alt_es | escape }}" data-alt-en="{{ f.alt_en | escape }}"
+    data-foto="{{ include.id | escape }}"
     {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"
-    {% if f.pos %}style="object-position: {{ f.pos }}"{% endif %}
   />
   </div>
   <figcaption>
-    <span><span class="es">{{ f.cap_es }}</span><span class="en">{{ f.cap_en }}</span></span>
-    <span class="pic-side"><span class="es">{{ f.side_es }}</span><span class="en">{{ f.side_en | default: f.side_es }}</span></span>
+    <span><span class="es">{{ f.cap_es | escape }}</span><span class="en">{{ f.cap_en | escape }}</span></span>
+    <span class="pic-side"><span class="es">{{ f.side_es | escape }}</span><span class="en">{{ f.side_en | default: f.side_es | escape }}</span></span>
   </figcaption>
 </figure>

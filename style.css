@@ -432,6 +432,19 @@ html.js[data-view="contacto"] #contacto {
   object-fit: cover;
 }
 
+/* Encuadre de cada foto (antes un atributo style desde fotos.yml; la CSP no permite estilos inline) */
+.pic img[data-foto="retrato"] {
+  object-position: 50% 30%;
+}
+
+.pic img[data-foto="campus"] {
+  object-position: 40% 50%;
+}
+
+.pic img[data-foto="ctf"] {
+  object-position: 42% 50%;
+}
+
 .pic figcaption {
   display: flex;
   justify-content: space-between;
@@ -1326,4 +1339,53 @@ html:not(.js) .sd {
   .sd-badge {
     animation: none;
   }
+}
+
+/* Easter egg (↑↑↓↓←→←→BA): imita una terminal. Aquí y no en main.js porque la CSP no permite estilos inline. */
+/* taste-skill-ignore: el easter egg imita una terminal */
+.egg {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0d1117;
+  font-family: monospace;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.egg.is-on {
+  opacity: 1;
+}
+
+.egg p {
+  margin: 4px 0;
+}
+
+.egg-line {
+  color: #39d353;
+  font-size: clamp(10px, 1.5vw, 15px);
+  letter-spacing: 2px;
+}
+
+.egg .egg-ok {
+  margin-block: 20px;
+  color: #39d353;
+  font-size: clamp(12px, 2vw, 20px);
+  letter-spacing: 5px;
+}
+
+.egg-who {
+  color: #58a6ff;
+  font-size: clamp(11px, 1.4vw, 14px);
+}
+
+.egg .egg-hint {
+  margin-top: 20px;
+  color: #6e7681;
+  font-size: clamp(9px, 1vw, 12px);
 }

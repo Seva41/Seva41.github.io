@@ -1,9 +1,9 @@
 # Fotos del escenario y de las secciones. `ui: true` = captura de interfaz (se muestra entera sobre fondo de tinta).
+# El encuadre (object-position) va en style.css, en `.pic img[data-foto="<id>"]`: la CSP no permite atributos style.
 retrato:
   src: /assets/img/perfil-escenario.jpg
   w: 1200
   h: 1600
-  pos: 50% 30%
   alt_es: Sebastián Dinator sonriendo, con polera azul, bajo los árboles
   alt_en: Sebastián Dinator smiling, in a blue t-shirt, under the trees
   cap_es: Sebastián Dinator
@@ -39,7 +39,6 @@ campus:
   src: /assets/img/campus-uai-vina.jpg
   w: 1600
   h: 1066
-  pos: 40% 50%
   alt_es: Los edificios oscuros del campus Viña del Mar de la Universidad Adolfo Ibáñez entre árboles, con la ciudad y la niebla del mar detrás
   alt_en: The dark buildings of Adolfo Ibáñez University's Viña del Mar campus among trees, with the city and sea fog behind
   cap_es: Campus Viña del Mar, UAI
@@ -51,7 +50,6 @@ ctf:
   src: /assets/img/hackingctf-2024.jpg
   w: 1600
   h: 1066
-  pos: 42% 50%
   alt_es: Participantes de Hack.Ing CTF 2024 posando con sus diplomas
   alt_en: Hack.Ing CTF 2024 participants posing with their certificates
   cap_es: Hack.Ing CTF 2024
