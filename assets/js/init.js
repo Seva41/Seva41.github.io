@@ -2,7 +2,8 @@
 // (no inline) porque la CSP del sitio solo permite scripts del propio dominio.
 (function () {
   var d = document.documentElement, l = 'es';
-  try { l = localStorage.getItem('idiomaSeleccionado') || 'es'; } catch (e) {}
+  try { l = localStorage.getItem('idiomaSeleccionado'); } catch (e) {}
+  if (l !== 'en') l = 'es'; // solo es/en: un valor raro (con espacios) haría fallar classList.add
   var vistas = ['inicio', 'syncdisp', 'experiencia', 'proyectos', 'sobre-mi', 'contacto'];
   var alias = { intro: 'inicio', about: 'sobre-mi', experience: 'experiencia', skills: 'sobre-mi', habilidades: 'sobre-mi', reconocimientos: 'sobre-mi', contact: 'contacto' };
   var v = '';

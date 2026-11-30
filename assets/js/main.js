@@ -206,10 +206,8 @@ const filaSemana = document.querySelector('[data-weekdays]');
 const contador = document.querySelector('[data-picker-note]');
 const marcas = new Map();
 const SIGUIENTE = { off: 'yes', yes: 'maybe', maybe: 'off' };
-const INSIGNIAS = {
-  yes: '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  maybe: '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5.6 5.8a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="12.6" r="1.2" fill="currentColor"/></svg>',
-};
+// Las insignias son <template> en contact.html: se clonan en vez de usar innerHTML (la CSP exige Trusted Types).
+const INSIGNIAS = Object.fromEntries([...document.querySelectorAll('template[data-badge]')].map(t => [t.dataset.badge, t]));
 
 // Dos semanas hábiles desde la semana de mañana; los días que ya pasaron se ven, pero no se pueden marcar.
 function semanasHabiles() {
@@ -246,7 +244,10 @@ function renderDias() {
       b.dataset.state = estado;
       b.disabled = pasado;
       b.setAttribute('aria-label', `${largo.format(fecha)}: ${pasado ? t.pasado : t.estados[estado]}`);
-      b.innerHTML = `<span class="sd-num" aria-hidden="true">${fecha.getDate()}</span>${INSIGNIAS[estado] ? `<span class="sd-badge" aria-hidden="true">${INSIGNIAS[estado]}</span>` : ''}`;
+      const num = Object.assign(document.createElement('span'), { className: 'sd-num', textContent: fecha.getDate() });
+      num.setAttribute('aria-hidden', 'true');
+      b.append(num);
+      if (INSIGNIAS[estado]) b.append(INSIGNIAS[estado].content.cloneNode(true));
       return b;
     })
   );
@@ -313,21 +314,23 @@ globalThis.addEventListener('load', () =>
     }
     if (p < k.length) return;
     p = 0;
+    // Estilos en style.css (.egg): la CSP no permite atributos style ni innerHTML.
     const el = document.createElement('div');
+    el.className = 'egg';
     el.setAttribute('aria-hidden', 'true');
-    el.style.cssText = 'position:fixed;inset:0;background:#0d1117;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;opacity:0;transition:opacity .4s;cursor:pointer'; // taste-skill-ignore: el easter egg imita una terminal
-    el.innerHTML =
-      '<p style="color:#39d353;font-size:clamp(10px,1.5vw,15px);letter-spacing:2px;margin:4px 0">&gt; INITIATING CONNECTION...</p>' +
-      '<p style="color:#39d353;font-size:clamp(10px,1.5vw,15px);letter-spacing:2px;margin:4px 0">&gt; AUTHENTICATING USER: SEVA41</p>' +
-      '<p style="color:#39d353;font-size:clamp(12px,2vw,20px);letter-spacing:5px;margin:20px 0">[ ACCESS GRANTED ]</p>' +
-      '<p style="color:#58a6ff;font-size:clamp(11px,1.4vw,14px);margin:4px 0">Sebastián Dinator · github.com/Seva41</p>' +
-      '<p style="color:#6e7681;font-size:clamp(9px,1vw,12px);margin-top:20px">↑↑↓↓←→←→BA · click to close</p>';
+    el.append(
+      ...[
+        ['egg-line', '> INITIATING CONNECTION...'],
+        ['egg-line', '> AUTHENTICATING USER: SEVA41'],
+        ['egg-ok', '[ ACCESS GRANTED ]'],
+        ['egg-who', 'Sebastián Dinator · github.com/Seva41'],
+        ['egg-hint', '↑↑↓↓←→←→BA · click to close'],
+      ].map(([className, textContent]) => Object.assign(document.createElement('p'), { className, textContent }))
+    );
     document.body.appendChild(el);
-    requestAnimationFrame(() => {
-      el.style.opacity = '1';
-    });
+    requestAnimationFrame(() => el.classList.add('is-on'));
     const close = () => {
-      el.style.opacity = '0';
+      el.classList.remove('is-on');
       setTimeout(() => el.remove(), 400);
     };
     el.addEventListener('click', close);

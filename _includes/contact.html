@@ -21,6 +21,9 @@
         <div class="sd-week" aria-hidden="true" data-weekdays></div>
         <div class="sd-days" data-days></div>
       </fieldset>
+      <!-- Insignias de cada día: main.js las clona (sin innerHTML, por Trusted Types) -->
+      <template data-badge="yes"><span class="sd-badge" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span></template>
+      <template data-badge="maybe"><span class="sd-badge" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5.6 5.8a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="8" cy="12.6" r="1.2" fill="currentColor" /></svg></span></template>
       <div class="sd-foot">
         <p class="sd-count" aria-live="polite" data-picker-note>
           <span class="es">Ningún día marcado</span><span class="en">No days marked</span>

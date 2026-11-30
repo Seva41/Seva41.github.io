@@ -3,6 +3,10 @@ title: "Sebastián Dinator"
 description: "Full stack y ciberseguridad. Creador de SyncDisp."
 url: "https://sebadinator.com"
 
+# .well-known empieza con punto: Jekyll lo omite salvo que se incluya (security.txt).
+include:
+  - .well-known
+
 # Fuera del sitio publicado. Definir `exclude` reemplaza la lista por defecto de Jekyll,
 # así que se repiten sus entradas (vendor/ es donde CI instala las gemas).
 exclude:
