@@ -31,7 +31,7 @@ Deployment is automatic: push to `main` triggers the GitHub Actions workflow (`.
 - `_includes/` — one file per view (`hero.html` is Inicio; `about.html` + `skills.html` + `recognition.html` form Sobre mí), plus `navbar.html` and `figure.html`
 - `style.css` — all styles; tokens on `:root` (night `--bg #0a0d14`, cornflower `--accent #5a9bfc`), pill buttons, no shadows or gradients
 - `assets/js/main.js` — views and tab indicator, language, photo switching, staggered reveals (`data-reveal`, hidden only under `html.js` and without reduced motion), demo videos, the contact picker, and the Konami easter egg
-- `assets/img/` — `perfil-escenario.jpg`, `syncdisp-*.jpg` (real screenshots of a sample event), `mini-*.jpg` (Inicio thumbnails), `hackingctf-2024.jpg`, `campus-uai-vina.jpg` (Wikimedia Commons, CC BY-SA 4.0 — keep the credit in the footer); `assets/video/syncdisp-demo.mp4`
+- `assets/img/` — `perfil-escenario.jpg`, `syncdisp-*.jpg` (real screenshots of a sample event), `mini-*.jpg` (Inicio thumbnails), `tenfold-mapa.png` (playable-example screenshot from the tenfold repo), `hackingctf-2024.jpg`, `campus-uai-vina.jpg` (Wikimedia Commons, CC BY-SA 4.0 — keep the credit in the footer); `assets/video/syncdisp-demo.mp4`
 
 ## Constraints
 

@@ -68,3 +68,15 @@ syncdisp-inicio:
   cap_en: The same idea, in SyncDisp
   side_es: syncdisp.com
   side_en: syncdisp.com
+
+tenfold:
+  src: /assets/img/tenfold-mapa.png
+  w: 1280
+  h: 720
+  ui: true
+  alt_es: "El pueblo del ejemplo jugable de Tenfold Engine en pixel art: casa de techo rojo, caminos de tierra, un estanque, un cofre y personajes entre árboles"
+  alt_en: "The village in Tenfold Engine's playable example, in pixel art: a red-roofed house, dirt paths, a pond, a chest and characters among trees"
+  cap_es: Tenfold Engine, ejemplo jugable
+  cap_en: Tenfold Engine, playable example
+  side_es: Phaser 4
+  side_en: Phaser 4

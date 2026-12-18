@@ -1,12 +1,36 @@
 <section id="proyectos" class="view" aria-labelledby="proyectos-title">
-  <div class="view-text" data-stage-for="campus">
-  <h1 id="proyectos-title" class="view-title" tabindex="-1"><span class="es">Laboratorios y código abierto</span><span class="en">Labs and open source</span></h1>
-  {% include figure.html id="campus" class="pic-inline" %}
+  <div class="view-text">
+  <div data-stage-for="tenfold">
+  <h1 id="proyectos-title" class="view-title" tabindex="-1"><span class="es">Proyectos y código abierto</span><span class="en">Projects and open source</span></h1>
   <p class="lead" data-reveal>
-    <span class="es">Antes de SyncDisp escribí las herramientas con que se enseña seguridad en la UAI, y sigo aportando a proyectos que uso.</span>
-    <span class="en">Before SyncDisp I wrote the tools used to teach security at UAI, and I keep contributing to projects I use.</span>
+    <span class="es">Además de SyncDisp, creé un motor de juegos de código abierto, escribí las herramientas con que se enseña seguridad en la UAI y aporto a proyectos que uso.</span>
+    <span class="en">Besides SyncDisp, I made an open source game engine, wrote the tools used to teach security at UAI and contribute to projects I use.</span>
   </p>
+  {% include figure.html id="tenfold" class="pic-inline" %}
+  <ul class="index">
+    <li data-reveal>
+      <p class="index-row">
+        <a class="index-name" href="https://github.com/Seva41/tenfold" target="_blank" rel="noopener">Tenfold Engine</a>
+        <span class="index-tags">TypeScript · Phaser 4 · npm</span>
+      </p>
+      <p>
+        <span class="es">Un motor de RPG 2D por turnos, con licencia MIT y publicado en npm. Combates deterministas con semilla para simular y balancear miles de peleas, mapas de Tiled, eventos escritos como datos y partidas guardadas.</span>
+        <span class="en">A 2D turn-based RPG engine, MIT-licensed and published on npm. Seeded, deterministic battles to simulate and balance thousands of fights, Tiled maps, events written as data and save games.</span>
+      </p>
+      <p>
+        <span class="es">TypeScript estricto. La CI revisa tipos, corre Vitest y juega la partida de ejemplo con Playwright, y publica en npm con Trusted Publishing. La plantilla de escritorio trae CSP y Trusted Types.</span>
+        <span class="en">Strict TypeScript. CI checks types, runs Vitest and plays the example game with Playwright, then publishes to npm with Trusted Publishing. The desktop template ships with CSP and Trusted Types.</span>
+      </p>
+      <p>
+        <a class="arrow-link" href="https://www.npmjs.com/package/tenfold-engine" target="_blank" rel="noopener"><span class="es">Ver en npm</span><span class="en">See it on npm</span></a>
+      </p>
+    </li>
+  </ul>
+  </div>
+
+  <div data-stage-for="campus">
   <h3 class="group-title" data-reveal><span class="es">Para la UAI</span><span class="en">For UAI</span></h3>
+  {% include figure.html id="campus" class="pic-inline" %}
   <ul class="index">
     <li data-reveal>
       <p class="index-row">
@@ -49,8 +73,8 @@
         <span class="index-tags">TypeScript · Safari</span>
       </p>
       <p>
-        <span class="es">Cuatro contribuciones aceptadas en esta extensión con más de 1.200 estrellas: compatibilidad con Safari, el proyecto de Xcode y la traducción al español.</span>
-        <span class="en">Four merged contributions to this extension with over 1,200 stars: Safari support, the Xcode project and the Spanish translation.</span>
+        <span class="es">Cuatro contribuciones aceptadas en esta extensión con más de 1.200 estrellas: el port a Safari (proyecto de Xcode, firma y scripts de compilación) y la traducción al español.</span>
+        <span class="en">Four merged contributions to this extension with over 1,200 stars: the Safari port (Xcode project, signing and build scripts) and the Spanish translation.</span>
       </p>
     </li>
     <li data-reveal>
@@ -66,7 +90,9 @@
   </ul>
   </div>
   </div>
+  </div>
   <div class="view-pic">
-    {% include figure.html id="campus" stage=true class="is-active" %}
+    {% include figure.html id="tenfold" stage=true class="is-active" %}
+    {% include figure.html id="campus" stage=true %}
   </div>
 </section>
